@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Presenze con Geolocalizzazione | Afimpianti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .feature-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .feature-card p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        /* Technical Stack */
+        .tech-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .tech-column h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .tech-column ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tech-column li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tech-column li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* Endpoints */
+        .endpoints {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+        }
+
+        /* Credentials Box */
+        .credentials-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .credentials-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .credentials-box p {
+            color: #856404;
+            margin: 5px 0;
+        }
+
+        .credentials-box code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Quick Start */
+        .quick-start {
+            background: #e7f3ff;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .quick-start h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .quick-start ol {
+            margin-left: 20px;
+            color: #333;
+        }
+
+        .quick-start li {
+            margin: 10px 0;
+        }
+
+        /* Database Schema */
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .schema-table th,
+        .schema-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .schema-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .schema-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .badge.success {
+            background: #28a745;
+        }
+
+        .badge.warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .tech-stack {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🚀 App Presenze con Geolocalizzazione</h1>
+        <p>Gestione presenze dipendenti con tracking GPS, check-in/out e calcolo automatico ore lavorate</p>
+    </header>
+
+    <div class="container">
+        <!-- Overview -->
+        <section>
+            <h2>📋 Panoramica Progetto</h2>
+            <p>
+                Un'applicazione web <strong>fullstack</strong> completa per la gestione delle presenze dei dipendenti.
+                Consente ai dipendenti di registrare il check-in e check-out con geolocalizzazione GPS,
+                mentre gli amministratori hanno una dashboard completa per monitorare le presenze,
+                gestire i dipendenti e configurare i parametri di controllo.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>📍 GPS Tracking</h4>
+                    <p>Registrazione automatica della posizione al check-in/out e tracking continuo durante il giorno</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⏱️ Calcolo Automatico</h4>
+                    <p>Calcolo automatico delle ore lavorate con deduzione pausa pranzo</p>
+                </div>
+                <div class="feature-card">
+                    <h4>👥 Gestione Dipendenti</h4>
+                    <p>Registrazione, gestione e monitoraggio dei dipendenti da parte dell'admin</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Report e Export</h4>
+                    <p>Generazione di report dettagliati e esportazione dati per analisi</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔐 Autenticazione Sicura</h4>
+                    <p>Sistema di login con JWT token e password criptate con bcryptjs</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📱 Responsive</h4>
+                    <p>Interfaccia responsive che funziona su desktop, tablet e smartphone</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features per Ruolo -->
+        <section>
+            <h2>✨ Funzionalità per Ruolo</h2>
+
+            <h3>👤 Dipendente</h3>
+            <ul>
+                <li><span class="badge success">✓</span> Check-in con GPS al primo accesso</li>
+                <li><span class="badge success">✓</span> Check-out con GPS all'uscita</li>
+                <li><span class="badge success">✓</span> Tracking continuo della posizione ogni minuto</li>
+                <li><span class="badge success">✓</span> Calcolo automatico ore lavorate</li>
+                <li><span class="badge success">✓</span> Gestione pausa pranzo (inizio, durata)</li>
+                <li><span class="badge success">✓</span> Visualizzazione presenze giornaliere</li>
+                <li><span class="badge success">✓</span> Report mensile presenze</li>
+            </ul>
+
+            <h3>🔧 Amministratore</h3>
+            <ul>
+                <li><span class="badge">Admin</span> Registrazione nuovi dipendenti</li>
+                <li><span class="badge">Admin</span> Gestione lista dipendenti</li>
+                <li><span class="badge">Admin</span> Visualizzazione presenze in tempo reale</li>
+                <li><span class="badge">Admin</span> Filtri avanzati per data e dipendente</li>
+                <li><span class="badge">Admin</span> Configurazione raggio geografico (es. 500m dalla sede)</li>
+                <li><span class="badge">Admin</span> Visualizzazione storico tracking GPS</li>
+                <li><span class="badge">Admin</span> Reset password dipendenti</li>
+                <li><span class="badge">Admin</span> Export dati in formato strutturato</li>
+            </ul>
+        </section>
+
+        <!-- Technical Stack -->
+        <section>
+            <h2>🛠️ Stack Tecnologico</h2>
+
+            <div class="tech-stack">
+                <div class="tech-column">
+                    <h4>🔙 Backend</h4>
+                    <ul>
+                        <li>Node.js v16+</li>
+                        <li>Express.js 4.18</li>
+                        <li>MongoDB 7.0</li>
+                        <li>Mongoose (ODM)</li>
+                        <li>JWT (jsonwebtoken 9.0)</li>
+                        <li>bcryptjs 2.4</li>
+                        <li>CORS 2.8</li>
+                        <li>Nodemailer 8.0</li>
+                    </ul>
+                </div>
+                <div class="tech-column">
+                    <h4>🎨 Frontend</h4>
+                    <ul>
+                        <li>React 18+</li>
+                        <li>Vite (build tool)</li>
+                        <li>Axios (HTTP client)</li>
+                        <li>Geolocation API (browser nativo)</li>
+                        <li>CSS Responsive</li>
+                        <li>LocalStorage (state management)</li>
+                        <li>Modern JavaScript (ES6+)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Endpoints -->
+        <section>
+            <h2>🌐 API Endpoints</h2>
+
+            <h3>🔐 Autenticazione</h3>
+            <div class="endpoints">POST /api/auth/login<br>POST /api/auth/registra-dipendente<br>POST /api/auth/forgot-password<br>POST /api/auth/reset-password-admin</div>
+
+            <h3>📍 Presenze</h3>
+            <div class="endpoints">POST /api/presenze/check-in<br>POST /api/presenze/check-out<br>POST /api/presenze/tracking<br>POST /api/presenze/pausa-pranzo<br>GET  /api/presenze/oggi<br>GET  /api/presenze/report</div>
+
+            <h3>👥 Gestione (Admin)</h3>
+            <div class="endpoints">GET  /api/admin/utenti<br>GET  /api/admin/presenze/:utenteId<br>GET  /api/admin/presenze-all<br>GET  /api/admin/reset-requests<br>PUT  /api/admin/utenti/:id/reset-password<br>DELETE /api/admin/utenti/:id</div>
+
+            <h3>⚙️ Configurazione</h3>
+            <div class="endpoints">POST /api/admin/config<br>GET  /api/admin/config</div>
+
+            <h3>🏢 Clienti & Mezzi</h3>
+            <div class="endpoints">GET  /api/clienti<br>GET  /api/admin/clienti<br>POST /api/admin/clienti<br>PUT  /api/admin/clienti/:id<br>DELETE /api/admin/clienti/:id<br><br>GET  /api/mezzi<br>POST /api/admin/mezzi<br>PUT  /api/admin/mezzi/:id<br>DELETE /api/admin/mezzi/:id</div>
+        </section>
+
+        <!-- Database Schema -->
+        <section>
+            <h2>🗄️ Schema Database</h2>
+
+            <h3>Utenti</h3>
+            <table class="schema-table">
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrizione</th>
+                </tr>
+                <tr>
+                    <td>email</td>
+                    <td>String (unique)</td>
+                    <td>Email univoca dell'utente</td>
+                </tr>
+                <tr>
+                    <td>nome / cognome</td>
+                    <td>String</td>
+                    <td>Dati anagrafici</td>
+                </tr>
+                <tr>
+                    <td>password</td>
+                    <td>String (hash)</td>
+                    <td>Password criptata con bcryptjs</td>
+                </tr>
+                <tr>
+                    <td>ruolo</td>
+                    <td>String (enum)</td>
+                    <td>'admin' o 'dipendente'</td>
+                </tr>
+                <tr>
+                    <td>dataRegistrazione</td>
+                    <td>Date</td>
+                    <td>Data di registrazione</td>
+                </tr>
+            </table>
+
+            <h3>Presenze</h3>
+            <table class="schema-table">
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrizione</th>
+                </tr>
+                <tr>
+                    <td>utente</td>
+                    <td>ObjectId (ref)</td>
+                    <td>Riferimento all'utente</td>
+                </tr>
+                <tr>
+                    <td>dataGiorno</td>
+                    <td>Date</td>
+                    <td>Data della presenza</td>
+                </tr>
+                <tr>
+                    <td>orarioEntrata / Uscita</td>
+                    <td>Date</td>
+                    <td>Orari check-in/out</td>
+                </tr>
+                <tr>
+                    <td>gpsEntrata / Uscita</td>
+                    <td>Object</td>
+                    <td>{latitudine, longitudine, precisione}</td>
+                </tr>
+                <tr>
+                    <td>tracking</td>
+                    <td>Array</td>
+                    <td>Storico posizioni durante il giorno</td>
+                </tr>
+                <tr>
+                    <td>oreLavorate</td>
+                    <td>Number</td>
+                    <td>Ore calcolate (auto)</td>
+                </tr>
+                <tr>
+                    <td>pausaPranzo</td>
+                    <td>Date (inizio/fine)</td>
+                    <td>Pausa pranzo registrata</td>
+                </tr>
+            </table>
+
+            <h3>Configurazione</h3>
+            <table class="schema-table">
+                <tr>
+                    <th>Campo</th>
+                    <th>Descrizione</th>
+                </tr>
+                <tr>
+                    <td>latitudineRiferimento / longitudineRiferimento</td>
+                    <td>Coordinate della sede (es. Milano)</td>
+                </tr>
+                <tr>
+                    <td>raggioMetri</td>
+                    <td>Raggio geografico consentito per check-in (default 100m)</td>
+                </tr>
+                <tr>
+                    <td>oraInizio / oraFine</td>
+                    <td>Orari di lavoro standard</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Quick Start -->
+        <section>
+            <h2>🚀 Quick Start (5 minuti)</h2>
+
+            <div class="quick-start">
+                <h4>Passo 1: Setup Backend</h4>
+                <div class="endpoints">npm install<br>cp .env.example .env<br>npm run dev</div>
+                <p style="margin-top: 10px; color: #667eea;">✓ Server disponibile su http://localhost:5001</p>
+            </div>
+
+            <div class="quick-start">
+                <h4>Passo 2: Setup Frontend</h4>
+                <div class="endpoints">cd presenze-frontend<br>npm install<br>npm run dev</div>
+                <p style="margin-top: 10px; color: #667eea;">✓ Frontend disponibile su http://localhost:5173</p>
+            </div>
+
+            <div class="quick-start">
+                <h4>Passo 3: Accedi come Admin</h4>
+                <table style="width: 100%; margin-top: 10px;">
+                    <tr>
+                        <td><strong>Email:</strong></td>
+                        <td><code>admin@afimpianti.eu</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Password:</strong></td>
+                        <td><code>admin123</code></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Credentials -->
+        <section>
+            <h2>🔑 Credenziali di Default</h2>
+
+            <div class="credentials-box">
+                <h4>⚠️ Admin (Development)</h4>
+                <p><strong>Email:</strong> <code>admin@afimpianti.eu</code></p>
+                <p><strong>Password:</strong> <code>admin123</code></p>
+                <p><strong>Ruolo:</strong> Admin (accesso completo)</p>
+                <p style="margin-top: 10px; color: #856404;"><em>CAMBIALE IMMEDIATAMENTE IN PRODUZIONE!</em></p>
+            </div>
+        </section>
+
+        <!-- Deployment -->
+        <section>
+            <h2>🌍 Deployment</h2>
+
+            <h3>Docker</h3>
+            <div class="endpoints">docker-compose up -d</div>
+            <p>Docker Compose avvia automaticamente MongoDB e Backend sulla porta 5001</p>
+
+            <h3>Heroku (Backend)</h3>
+            <div class="endpoints">heroku create presenze-app<br>heroku config:set MONGODB_URI=your-mongodb-uri<br>git push heroku main</div>
+
+            <h3>Vercel (Frontend)</h3>
+            <div class="endpoints">npm install -g vercel<br>vercel</div>
+
+            <h3>Azure / AWS / DigitalOcean</h3>
+            <p>Usa Docker image per il deployment su cloud provider a scelta</p>
+        </section>
+
+        <!-- Security -->
+        <section>
+            <h2>🔐 Sicurezza</h2>
+
+            <h3>✅ Implementato</h3>
+            <ul>
+                <li><span class="badge success">✓</span> Password hashing con bcryptjs (salt: 10)</li>
+                <li><span class="badge success">✓</span> JWT token authentication (24h expiry)</li>
+                <li><span class="badge success">✓</span> CORS protection su localhost</li>
+                <li><span class="badge success">✓</span> Role-based access control (admin/dipendente)</li>
+                <li><span class="badge success">✓</span> Token verification middleware</li>
+            </ul>
+
+            <h3>⚠️ Raccomandazioni Produzione</h3>
+            <ul>
+                <li><span class="badge warning">!</span> Cambia <code>JWT_SECRET</code> in `.env`</li>
+                <li><span class="badge warning">!</span> Abilita HTTPS con certificati SSL/TLS</li>
+                <li><span class="badge warning">!</span> Implementa rate limiting per API</li>
+                <li><span class="badge warning">!</span> Aggiungi 2FA (Two-Factor Authentication) per admin</li>
+                <li><span class="badge warning">!</span> Configura CORS in modo più restrittivo</li>
+                <li><span class="badge warning">!</span> Backup regolari del database</li>
+                <li><span class="badge warning">!</span> Implementa audit logging per tutte le operazioni</li>
+                <li><span class="badge warning">!</span> Usa variabili d'ambiente sensibili in secrets manager</li>
+            </ul>
+        </section>
+
+        <!-- Project Structure -->
+        <section>
+            <h2>📁 Struttura Progetto</h2>
+
+            <div class="endpoints" style="font-family: 'Courier New', monospace; white-space: pre;">presenze-app/
+├── server.js                    # Backend Express.js
+├── dev-server.js                # Server di sviluppo
+├── package.json                 # Dipendenze Node
+├── .env.example                 # Template variabili
+├── .env                         # Configurazione (git-ignored)
+├── Dockerfile                   # Containerizzazione
+├── docker-compose.yml           # Orchestrazione container
+│
+├── presenze-frontend/           # React + Vite
+│   ├── src/
+│   │   ├── App.jsx              # Componente principale
+│   │   ├── App.css              # Styling
+│   │   └── main.jsx             # Entry point
+│   ├── vite.config.js           # Configurazione Vite
+│   └── package.json             # Dipendenze frontend
+│
+├── README.md                    # Documentazione principale
+├── SETUP.md                     # Guida installazione
+└── API_EXAMPLES.md              # Esempi API</div>
+        </section>
+
+        <!-- Support & Info -->
+        <section>
+            <h2>📞 Informazioni Progetto</h2>
+
+            <table class="schema-table">
+                <tr>
+                    <th>Proprietà</th>
+                    <th>Valore</th>
+                </tr>
+                <tr>
+                    <td>Nome Progetto</td>
+                    <td>presenze-app</td>
+                </tr>
+                <tr>
+                    <td>Versione</td>
+                    <td>1.0.0</td>
+                </tr>
+                <tr>
+                    <td>Licenza</td>
+                    <td>MIT</td>
+                </tr>
+                <tr>
+                    <td>Autore</td>
+                    <td>Afimpianti</td>
+                </tr>
+                <tr>
+                    <td>Email Supporto</td>
+                    <td>antonelli@afimpianti.eu</td>
+                </tr>
+                <tr>
+                    <td>Node.js Minimo</td>
+                    <td>v16.0.0</td>
+                </tr>
+                <tr>
+                    <td>Database</td>
+                    <td>MongoDB 4.4+</td>
+                </tr>
+            </table>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3>🏢 App Presenze con Geolocalizzazione</h3>
+        <p>Soluzione completa per la gestione delle presenze dipendenti con tracking GPS</p>
+        <p><strong>Versione 1.0.0</strong> | Licenza MIT | 2024-2026</p>
+        <p style="margin-top: 15px; opacity: 0.8;">Sviluppato da <strong>Afimpianti</strong></p>
+        <div class="footer-links">
+            <a href="mailto:antonelli@afimpianti.eu">📧 Contatti</a>
+            <a href="#top">↑ Top</a>
+        </div>
+    </footer>
+</body>
+</html>
